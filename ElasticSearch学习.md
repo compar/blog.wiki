@@ -3,7 +3,7 @@ bin/elasticSearch
 bin/elasticSearch -Ehttp.port=8200 -Epath.data=node2
 bin/elasticSearch -Ehttp.port=7200 -Epath.data=node3
 * 集群查看
-http://127.0.0.1:8200/_cluster
+http://127.0.0.1:8200/_cluster/stats
 * 判断是否在一个集群
 http://127.0.0.1:8200/_cat/nodes
 * 带上 ?v 可以显示字段说明
