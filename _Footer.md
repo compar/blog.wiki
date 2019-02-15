@@ -1,2 +1,2 @@
 
-Copyright © 2013-2017 compar
+Copyright © 2019 compar
