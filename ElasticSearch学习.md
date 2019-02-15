@@ -1,7 +1,7 @@
 * 快速启动一个集群 ，同一份安装如果想启动多个实例，那么端口和存储数据的目录要不一样
-bin/elasticSearch 
-bin/elasticSearch -Ehttp.port=8200 -Epath.data=node2
-bin/elasticSearch -Ehttp.port=7200 -Epath.data=node3
+  * bin/elasticSearch
+  *  bin/elasticSearch -Ehttp.port=8200 -Epath.data=node2
+  * bin/elasticSearch -Ehttp.port=7200 -Epath.data=node3
 * 集群查看
 http://127.0.0.1:8200/_cluster/stats
 * 判断是否在一个集群
