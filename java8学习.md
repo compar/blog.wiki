@@ -19,7 +19,7 @@ public interface Command {
     }
 }
 ```
-JDK有一些常用的里函数接口， 见 java.util.function
+JDK有一些常用的函数接口， 见 java.util.function
 1. Consumer<T>    消费型接口，只有一个参数，没有返回值。
 
    void accept(T t); 
