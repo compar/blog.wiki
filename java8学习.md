@@ -4,7 +4,7 @@
 
 `public interface Command {`
 
-`    void execute(String param);`
+    `    void execute(String param);`
 
 `}`
 
