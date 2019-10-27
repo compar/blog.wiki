@@ -48,17 +48,27 @@ consumer.accept("hello word!");  //调用它
 ### * lambda表达式
 按传统的办法，我们要实现Consumer，应该用匿名类，如下：
 ```
-        Consumer<String> consumer3 = new Consumer<String>(){
-            @Override
-            public void accept(String s) {
-                System.out.println("hello world!");
-            }
-        };
+Consumer<String> consumer3 = new Consumer<String>(){
+    @Override
+    public void accept(String s) {
+         System.out.println("hello world!");
+    }
+};
 ```
-
 上面的写法用lambda来写，应该是这样
 ```
 Consumer<String> consumer = (s) -> System.out.println(s);
 consumer.accept("hello world!");
 ```
 ### * Stream
+流可以访问集合， 其中会应用到方法引用，或者Lambda表达式，理解上面的概念。
+例如迭代一个集合输出，可以是这样
+```
+Stream<String> stream = Arrays.asList("aa", "bb", "cc").stream();
+stream.forEach(System.out::println);
+```
+看forEach方法的定义
+```
+  void forEach(Consumer<? super T> action);
+```
+他是传递一个Consumer，所以传递一个System.out:println的方法引用，就可以完成输出
