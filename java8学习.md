@@ -41,6 +41,7 @@ public void println(Object x){
 }
 ```
 它是有一个参数，但没有返回值， 所以，它是一个Consumer型的接口，因此，可以这么引用它：
+用两个冒号，表示引用方法
 ```
 Consumer consumer = System.out::println;  //引用方法
 consumer.accept("hello word!");  //调用它
@@ -71,4 +72,4 @@ stream.forEach(System.out::println);
 ```
   void forEach(Consumer<? super T> action);
 ```
-他是传递一个Consumer，所以传递一个System.out:println的方法引用，就可以完成输出
+他的参数是一个Consumer，所以传递一个System.out::println的方法引用，就可以完成输出
