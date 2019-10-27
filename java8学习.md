@@ -1,4 +1,5 @@
 * 函数接口
+
    `@FunctionalInterface`
 `public interface Command {`
     `void execute(String param);`
