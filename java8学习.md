@@ -40,7 +40,7 @@ public void println(Object x){
    ...//实现忽略
 }
 ```
-它是有一个参数，但没有返回值， 所以，它是一个Consumer型的接口，因此，可以这么引用它：
+它是有一个参数，但没有返回值， 所以，它符合一个Consumer接口的特征，因此，可以这么引用它：
 用两个冒号，表示引用方法
 ```
 Consumer consumer = System.out::println;  //引用方法
