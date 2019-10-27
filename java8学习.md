@@ -1,9 +1,8 @@
 * 函数接口
-
-`@FunctionalInterface
-public interface Command {
-    void execute(String param);
-}`
+`@FunctionalInterface`
+`public interface Command {`
+    `void execute(String param);`
+`}`
 
 
 * 方法引用
