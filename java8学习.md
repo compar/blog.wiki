@@ -46,6 +46,16 @@ Consumer consumer = System.out::println;  //引用方法
 consumer.accept("hello word!");  //调用它
 ```
 ### * lambda表达式
+按传统的办法，我们要实现Consumer，应该用匿名类，如下：
+```
+        Consumer<String> consumer3 = new Consumer<String>(){
+            @Override
+            public void accept(String s) {
+                System.out.println("hello world!");
+            }
+        };
+```
+
 上面的写法用lambda来写，应该是这样
 ```
 Consumer<String> consumer = (s) -> System.out.println(s);
