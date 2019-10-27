@@ -46,6 +46,11 @@ public void println(Object x){
 Consumer consumer = System.out::println;  //引用方法
 consumer.accept("hello word!");  //调用它
 ```
+如果想引用构造函数，可以这么写：
+```
+类名::new
+```
+
 ### * lambda表达式
 按传统的办法，我们要实现Consumer，应该用匿名类，如下：
 ```
