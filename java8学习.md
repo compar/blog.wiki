@@ -1,11 +1,54 @@
-* 函数接口
+### * 函数接口
+先记住一些概念，深入应用再研究。
+
 ```
 @FunctionalInterface
 public interface Command {
     void execute(String param);
 }
 ```
+函数接口就是只有一个方法， 可以使用@FunctionalInterface来标注， 编译器会检查。
+也可以有其他方法，但必须是default的，也就是必须有一个默认实现，这样还是符合函数接口要求，如下
+```
+@FunctionalInterface
+public interface Command {
+    void execute(String param);
 
-* 方法引用
-* lambda表达式
-* Stream
+    default String  getResult() {
+        return "hello world";
+    }
+}
+```
+JDK有一些常用的里函数接口， 见 java.util.function
+1. Consumer<T>    消费型接口，只有一个参数，没有返回值。
+
+   void accept(T t); 
+2. Supplier<T>   供给型接口，没有参数，有一个返回值。
+
+    T get();
+3. Function<T,R>  函数型接口， 有一个参数，一个返回值。
+
+   R apply(T t);
+4. Predicate<T> 断言型接口， 返回值boolean
+
+   boolean test(T t);
+
+### * 方法引用
+我们来看一些最常用的一个方法， System.out.Println, 它是定义如下：
+```
+public void println(Object x){
+   ...//实现忽略
+}
+```
+它是有一个参数，但没有返回值， 所以，它是一个Consumer型的接口，因此，可以这么引用它：
+```
+Consumer consumer = System.out::println;  //引用方法
+consumer.accept("hello word!");  //调用它
+```
+### * lambda表达式
+上面的写法用lambda来写，应该是这样
+```
+Consumer<String> consumer = (s) -> System.out.println(s);
+consumer.accept("hello world!");
+```
+### * Stream
