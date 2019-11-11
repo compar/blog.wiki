@@ -57,7 +57,7 @@ public class Demo537 {
 }
 
 ```
-add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身
+add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身的实例this，因为方法毕竟需要一个实例来调用， 
 ```
 @FunctionalInterface
 public interface BiFunction<T, U, R> {
