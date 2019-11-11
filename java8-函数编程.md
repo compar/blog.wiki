@@ -34,7 +34,7 @@ JDK有一些常用的函数接口， 见 java.util.function
    boolean test(T t);
 
 ### * 方法引用
-1. 静态方法引用    类名::静态方法名
+1. 静态方法引用    类名::静态方法名  
 我们来看一些最常用的一个方法， System.out.Println, 它是定义如下：
 ```
 public void println(Object x){
