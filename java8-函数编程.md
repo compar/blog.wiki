@@ -43,8 +43,25 @@ public void println(Object x){
 它是有一个参数，但没有返回值， 所以，它符合一个Consumer接口的特征，因此，可以这么引用它：
 用两个冒号，表示引用方法
 ```
-Consumer consumer = System.out::println;  //引用方法
+Consumer consumer = System.out::println;  //引用静态方法
 consumer.accept("hello word!");  //调用它
+```
+非静态方法的引用，  类名::方法  ， 这个是一个比较不好理解的引用， 方法的第一个参数是实例本身，所以方法少一个参数。例如下面的方法定义
+```
+public class Demo537 {
+	public  String add(String a) {
+		return this.toString()+a;
+	}
+}
+
+```
+add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身
+```
+@FunctionalInterface
+public interface BiFunction<T, U, R> {
+    R apply(T t, U u);
+}
+BiFunction<Demo537,String,String > bb = Demo537::add;
 ```
 如果想引用构造函数，可以这么写：
 ```
