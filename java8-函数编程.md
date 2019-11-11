@@ -47,7 +47,7 @@ public void println(Object x){
 Consumer consumer = System.out::println;  //引用静态方法
 consumer.accept("hello word!");  //调用它
 ```
-2.非静态方法的引用，  类名::方法  
+2. 非静态方法的引用，  类名::方法  
 这个是一个比较不好理解的引用， 方法的第一个参数是实例本身，所以方法少一个参数。例如下面的方法定义
 ```
 public class Demo537 {
