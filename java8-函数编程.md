@@ -59,7 +59,7 @@ public class Demo537 {
 ```
 add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身的实例this，因为非静态方法其实默认有一个this参数, 试试如下定义，它其实是被java默认掉了，不用写而已 。
 ```
-public  String add(**Demo537 this**,String a) {
+public  String add(Demo537 this,String a) {
 		return this.toString()+a;
 }
 ```
