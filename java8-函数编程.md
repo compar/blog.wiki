@@ -57,7 +57,13 @@ public class Demo537 {
 }
 
 ```
-add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身的实例this，因为方法毕竟需要一个实例来调用。
+add方法只有一个参数，BiFunction方法的定义如下，它需要两个参数， 但是可以用BiFunction来引用它，因为第一个参数是它本身的实例this，因为非静态方法其实默认有一个this参数, 试试如下定义，它其实是被java默认掉了，不用写而已 。
+```
+public  String add(Demo537 this,String a) {
+		return this.toString()+a;
+}
+```
+既然如此，那么BiFunction方法可以引用  Demo537::add 也就顺理成章了。
 ```
 @FunctionalInterface
 public interface BiFunction<T, U, R> {
@@ -67,6 +73,7 @@ BiFunction<Demo537,String,String > bb = Demo537::add;
 
 System.out.println(bb.apply(new Demo537(), "111"));
 ```
+
 3. 构造函数引用 类名::new 
 ```
 
