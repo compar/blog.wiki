@@ -45,7 +45,7 @@ sudo chown postgre:postgre /run/postgresql
 listen_adresses =' 127.0.0.1' 改成 listen_adresses =' *'
 ``
 
-还没完
+* 还没完
 
 修改  /usr/local/pgsql/data   目录中的 pg_hba.conf
 最后加一行，  MOTHOD列的值trust是copy上面行的。
