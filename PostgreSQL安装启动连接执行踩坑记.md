@@ -6,7 +6,8 @@
 * 首先需要一个数据目录， 用root创建pg的存储目录。 
 
 ``
-   sudo mkdir /usr/local/pgsql                   
+   sudo mkdir /usr/local/pgsql  
+                 
    sudo chown postgres /usr/local/pgsql  
 ``
 
