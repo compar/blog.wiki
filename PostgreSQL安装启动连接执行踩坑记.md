@@ -42,6 +42,7 @@ sudo chown postgre:postgre /run/postgresql
 ``
 listen_adresses =' 127.0.0.1' 改成 listen_adresses =' *'
 ``
+
 还没完
 
 修改  /usr/local/pgsql/data   目录中的 pg_hba.conf
@@ -52,3 +53,10 @@ host  all  all 0.0.0.0/0  trust
 ``
 
 这样就可以被其他机器访问了。
+
+### 建表执行SQL
+
+* pg的数据库表名字段名是大小写敏感的，  建表要用小写
+* 和oracle的习惯不同，  关键字如 SELECT, FROM使用大写，  表名，字段名用小写
+
+
