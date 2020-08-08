@@ -25,6 +25,7 @@ sudo mkdir /usr/local/pgsql
 
 `` 
 sudo mkdir /run/postgresql
+
 sudo chown postgre:postgre /run/postgresql
 `` 
 
