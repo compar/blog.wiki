@@ -7,7 +7,7 @@
 
 
 ``sudo mkdir /usr/local/pgsql  ``
-               ````
+
 ``sudo chown postgres /usr/local/pgsql  ``
 
 
