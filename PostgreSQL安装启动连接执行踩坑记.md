@@ -23,11 +23,10 @@ sudo mkdir /usr/local/pgsql
 `` 
 * 这里出错了， 说  /run/postgresql 没权限，  好吧，这个目录是root的， 不懂咋回事，反正去创建一个目录改改权限吧
 
-``
+`` 
 sudo mkdir /run/postgresql
-
 sudo chown postgre:postgre /run/postgresql
-``
+`` 
 
 * 再次启动，应该可以了。
 
