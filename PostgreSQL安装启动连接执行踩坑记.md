@@ -7,7 +7,7 @@
 
 ``
 sudo mkdir /usr/local/pgsql
-sudo chown postgres /usr/local/pgsql 
+
 ``
 
 * 初始化数据库，  使用 postgres账户去执行
