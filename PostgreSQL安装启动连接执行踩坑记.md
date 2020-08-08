@@ -10,34 +10,33 @@
    sudo chown postgres /usr/local/pgsql  
 ``
 
-* 初始化数据库
-
-    使用 postgres账户去执行
+* 初始化数据库，  使用 postgres账户去执行
 
 ``
    initdb -D /usr/local/pgsql/data 
 ``
 
-* 启动命令
- 使用 postgres账户去执行
+* 启动命令， 使用 postgres账户去执行
 
 ``
     pg_ctl start -D /usr/local/pgsql/data    
 `` 
-这里出错了， 说  /run/postgresql 没权限，  好吧，这个目录是root的， 不懂咋回事，反正去创建一个目录改改权限吧
+* 这里出错了， 说  /run/postgresql 没权限，  好吧，这个目录是root的， 不懂咋回事，反正去创建一个目录改改权限吧
 
 ``
 sudo mkdir /run/postgresql
 sudo chown postgre:postgre /run/postgresql
 ``
 
-再次启动，应该可以了。
+* 再次启动，应该可以了。
 
 
 ### 连接
 
-启动pgAdmin，连接数据库，没问题
-本机好像没问题， 但是远程就连接不了了
+* 启动pgAdmin，连接数据库，没问题
+
+* 本机好像没问题， 但是远程就连接不了了
+
 修改  /usr/local/pgsql/data   目录中的 postgresql.conf
 
 ``
