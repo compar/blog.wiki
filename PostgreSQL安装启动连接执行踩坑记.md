@@ -32,6 +32,13 @@ sudo chown postgre:postgre /run/postgresql
 
 * 再次启动，应该可以了。
 
+经过研究，可能是因为/run目录在不同发行包的磁盘不一样，我的系统这是一个内存虚拟盘，所以应编辑文件
+
+`` 
+/etc/tmpfiles.d/postgresql.conf
+添加一行，这样重启的时候会自动建立目录
+d /run/postgres 777 postgres postgres
+`` 
 
 ### 连接
 
