@@ -39,8 +39,8 @@ sudo chown postgre:postgre /run/postgresql
 `` 
 
 添加一行，这样重启的时候会自动建立目录
-`` 
 
+`` 
 d /run/postgres 777 postgres postgres
 `` 
 
