@@ -36,8 +36,10 @@ sudo chown postgre:postgre /run/postgresql
 
 `` 
 /etc/tmpfiles.d/postgresql.conf
+`` 
 
 添加一行，这样重启的时候会自动建立目录
+`` 
 
 d /run/postgres 777 postgres postgres
 `` 
