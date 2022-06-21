@@ -3,36 +3,37 @@
 
 ### 启动
 
-* 首先需要一个数据目录， 用root创建pg的存储目录。 
+* 首先登录为postgres用户
 
 `` 
-sudo mkdir /usr/local/pgsql
+sudo -u postgres -i
 `` 
 
 * 初始化数据库，  使用 postgres账户去执行
 
 ``
-   initdb -D /usr/local/pgsql/data 
-``
-
-* 启动命令， 使用 postgres账户去执行
+  initdb --locale $LANG -E UTF8 -D '/var/lib/postgres/data/'
 
 ``
-    pg_ctl start -D /usr/local/pgsql/data    
+
+* 启动命令
+
+``
+  pg_ctl -D /var/lib/postgres/data/ -l /var/lib/postgres/pglog.log start
+  
 `` 
-* 这里出错了， 说  /run/postgresql 没权限，  好吧，这个目录是root的， 不懂咋回事，反正去创建一个目录改改权限吧
+* 这里出错了， 说  /run/postgresql 没权限，  修改/postgresql.conf 
 
 `` 
-sudo mkdir /run/postgresql
+nano /var/lib/postgres/data/postgresql.conf 
+把这行注解去掉， 目录是/run/postgresql,  改成/tmp   
+unix_socket_directories = '/tmp'  
 `` 
 
-`` 
-sudo chown postgre:postgre /run/postgresql
-`` 
 
 * 再次启动，应该可以了。
 
-经过研究，可能是因为/run目录在不同发行包的磁盘不一样，我的系统这是一个内存虚拟盘，所以应编辑文件
+另外，经过研究，可能是因为/run目录在不同发行包的磁盘不一样，我的系统这是一个内存虚拟盘，所以应编辑文件
 
 `` 
 /etc/tmpfiles.d/postgresql.conf
