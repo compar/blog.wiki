@@ -26,7 +26,9 @@ sudo -u postgres -i
 
 `` 
 nano /var/lib/postgres/data/postgresql.conf 
-把这行注解去掉， 目录是/run/postgresql,  改成/tmp   
+
+
+把这行注解去掉，unix_socket_directories = '/run/postgresql'   改成/tmp   
 unix_socket_directories = '/tmp'  
 `` 
 
