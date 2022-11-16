@@ -78,7 +78,7 @@ host  all  all 0.0.0.0/0  trust
 
 # 自动启动
 增加 /etc/systemd/system/postgresql.service ，内容如下
-```
+```ini
 [Unit]
 
 # 简短描述
