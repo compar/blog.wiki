@@ -13,7 +13,7 @@ PGADMIN_DEFAULT_EMAIL 是访问的用户名
 PGADMIN_DEFAULT_PASSWORD 是密码
 -d 是给出运行的id
 
-# 链接宿主机的postgres
+# 连接宿主机的postgres
 用127.0.0.1无法链接
 
 `docker inspect 8a1c425e43d3 |grep Gateway`
