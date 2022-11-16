@@ -78,12 +78,12 @@ host  all  all 0.0.0.0/0  trust
 
 # 自动启动
 增加 /etc/systemd/system/postgresql.service ，内容如下
-
+```
 `[Unit]`
 
 `# 简短描述`
 `Description=postgresql.service`
-
+```
 `# 在network.target服务之后运行，这里可以不要`
 `#After=network.target`
 
