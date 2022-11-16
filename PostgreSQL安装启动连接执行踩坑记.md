@@ -76,7 +76,8 @@ host  all  all 0.0.0.0/0  trust
 * 和oracle的习惯不同，  关键字如 SELECT, FROM使用大写，  表名，字段名用小写
 
 
-#自动启动
+# 自动启动
+增加 /etc/systemd/system/postgresql.service ，内容如下
 
 `[Unit]`
 
@@ -125,3 +126,8 @@ host  all  all 0.0.0.0/0  trust
 `#WantedBy=multi-user.target`
 
 `#和前面的 Wants 作用相似，只是后面列出的不是服务所依赖的模块，而是依赖当前服务的模块。`
+
+
+然后就可以使用systemctl来管理
+
+`systemctl start postgresql.service`
