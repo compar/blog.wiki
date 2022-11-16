@@ -76,3 +76,35 @@ host  all  all 0.0.0.0/0  trust
 * 和oracle的习惯不同，  关键字如 SELECT, FROM使用大写，  表名，字段名用小写
 
 
+#自动启动
+‘
+[Unit]
+
+# 简短描述
+Description=postgresql.service
+
+# 在network.target服务之后运行，这里可以不要
+#After=network.target
+
+[Service]
+Type=forking
+# 服务的类型，常用的有 simple（默认类型） 和 forking。默认的 simple 类型可以适应于绝大多数的场景，因此一般可以忽略这个参数的配置。而如果
+#服务程序启动后会通过 fork 系统调用创建子进程，然后关闭应用程序本身进程的情况，则应该将 Type 的值设置为 forking，否则 systemd 将不会跟踪>子进程的行为，而认为服务已经退出。 系统调用pg后会创建子进程，然后关闭本身进程，所以这里选择forKing进行子进程跟踪
+#运行程序的用户和群组
+User=postgres
+Group=postgres
+# 工作目录
+WorkingDirectory=/var/lib/postgres
+# 启动命令
+ExecStart=/usr/bin/pg_ctl start -D /var/lib/postgres/data
+# 重新加载
+ExecReload=/usr/bin/pg_ctl restart -D /var/lib/postgres/data
+# 停止程序
+ExecStop=/usr/bin/pg_ctl stop -D /var/lib/postgres/data
+# 是否给服务分配独立的临时空间，需要
+PrivateTmp=true
+
+[Install]
+#WantedBy=multi-user.target
+#和前面的 Wants 作用相似，只是后面列出的不是服务所依赖的模块，而是依赖当前服务的模块。
+’
