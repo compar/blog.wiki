@@ -13,21 +13,17 @@ sudo -u postgres -i
 
 ``
   initdb --locale $LANG -E UTF8 -D '/var/lib/postgres/data/'
-
 ``
 
 * 启动命令
 
 ``
   pg_ctl -D /var/lib/postgres/data/ -l /var/lib/postgres/pglog.log start
-  
 `` 
 * 这里出错了， 说  /run/postgresql 没权限，  修改/postgresql.conf 
 
 `` 
 nano /var/lib/postgres/data/postgresql.conf 
-
-
 把这行注解去掉，unix_socket_directories = '/run/postgresql'   改成/tmp   
 unix_socket_directories = '/tmp'  
 `` 
