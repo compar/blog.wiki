@@ -2,11 +2,23 @@
 `docker pull dpage/pgadmin4`
 
 # 运行pgAdmin4
-
-`docker run -p 8432:80 \
+```sh
+docker run -p 8432:80 \
         -e "PGADMIN_DEFAULT_EMAIL=xxxx@qq.com" \
         -e "PGADMIN_DEFAULT_PASSWORD=yyyy" \
-        -d dpage/pgadmin4`
+        -v /home/xxx/docker/pgadmin/data:/var/lib/pgadmin \
+        -v /home/xxx/docker/pgadmin/logs:/var/log/pgadmin \
+        --name pgadmin4 \
+        -d dpage/pgadmin4
+```
+挂载的目录  pgadmin 需要先创建文件夹,并授权
+
+```sh
+mkdir pgadmin
+mkdir pgadmin/{data,logs}
+sudo chown -R 5050:5050 pgadmin
+```
+为啥是 5050:5050用户/组, 还没研究
 
 其中 -p 前面是映射出来的端口， 后面是容器内访问端口;
 PGADMIN_DEFAULT_EMAIL 是访问的用户名
