@@ -28,7 +28,9 @@ PGADMIN_DEFAULT_PASSWORD 是密码
 # 连接宿主机的postgres
 用127.0.0.1无法链接
 
-`docker inspect 8a1c425e43d3 |grep Gateway`
+```sh
+docker inspect pgadmin4 |grep Gateway
+```
 
 获得docker网卡地址，比如我是172.17.0.1
 然后链接   172.17.0.1:5432才能链接上数据库。
