@@ -1,5 +1,7 @@
 # docker安装pgAdmin4
-`docker pull dpage/pgadmin4`
+```sh
+docker pull dpage/pgadmin4
+```
 
 # 运行pgAdmin4
 ```sh
