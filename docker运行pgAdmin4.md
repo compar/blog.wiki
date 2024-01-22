@@ -38,7 +38,7 @@ docker inspect pgadmin4 |grep Gateway
 然后链接   172.17.0.1:5432才能链接上数据库。
 postgres数据库启动要记得开放对应的ip和访问信任
 
-#输错密码帐号被锁怎么办
+# 输错密码帐号被锁怎么办
 
 pgAdmin4本身用的是 sqlite数据库， 装好sqlite， 打开pgAdmin4的数据库,修改USER表解除锁定
 ```
