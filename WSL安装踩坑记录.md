@@ -4,7 +4,7 @@
 办法： 通过在 /etc/tmpfiles.d/ 创建一个配置文件，来修正这个链接。
        手工改的话， 因为 /tmp是内存，下次启动就恢复回去了
 
-`
+```
 #  This file is part of the debianisation of systemd.
 #
 #  systemd is free software; you can redistribute it and/or modify it
@@ -17,6 +17,6 @@
 # Type Path           Mode UID  GID  Age Argument
 L+     /tmp/.X11-unix -    -    -    -   /mnt/wslg/.X11-unix
 
-`
+```
 
   [原文](https://github.com/microsoft/wslg/issues/43#issuecomment-826039096)
