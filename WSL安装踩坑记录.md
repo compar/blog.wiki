@@ -1,3 +1,18 @@
+#  背景
+我装的是 WSL2  , 更新到最新
+```
+WSL 版本： 2.0.14.0
+内核版本： 5.15.133.1-1
+WSLg 版本： 1.0.59
+MSRDC 版本： 1.2.4677
+Direct3D 版本： 1.611.1-81528511
+DXCore 版本： 10.0.25131.1002-220531-1700.rs-onecore-base2-hyp
+Windows 版本： 10.0.22631.3085
+```
+
+系统是从Microsoft  Store里下载的 ArchLinux
+
+
 # 有些GUI程序无法在windows中直接打开
 
 原因：   /tmp/.X11-unix 挂载错误， 没有链接到  /mnt/wslg/.X11-unix， 导致无法打开窗口
