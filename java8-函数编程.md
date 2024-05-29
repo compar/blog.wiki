@@ -34,7 +34,7 @@ JDK有一些常用的函数接口， 见 java.util.function
    boolean test(T t);
 
 ### * 方法引用
-1. 静态方法引用    类名::静态方法名  
+1. 实例方法的引用    类名::静态方法名  
 我们来看一些最常用的一个方法， System.out.Println, 它是定义如下：
 ```
 public void println(Object x){
@@ -47,7 +47,7 @@ public void println(Object x){
 Consumer consumer = System.out::println;  //引用静态方法
 consumer.accept("hello word!");  //调用它
 ```
-2. 非静态方法的引用，  类名::方法  
+2. 类非静态方法的引用，  类名::方法  
 这个是一个比较不好理解的引用， 方法的第一个参数是实例本身，所以方法少一个参数。例如下面的方法定义
 ```
 public class Demo537 {
