@@ -28,3 +28,5 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 * 没有字段的结构体， 可以只赋予特性
 ## 赋予特性trait
 * #[derive(Debug)] 利用属性(Attribute)为结构体增加debug trait,  用于支持println!输出
+* 使用 dbg!(&ref) 打印，输出到stderr.   println!会输出到stdout。
+* dbg! 宏接收一个表达式的所有权（与 println! 宏相反，后者接收的是引用
