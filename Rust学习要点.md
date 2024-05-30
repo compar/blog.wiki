@@ -38,3 +38,11 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 * Crate 单元包， 一个模块树， 产生一个lib或可执行文件
 * Module 模块，use , 控制代码组织，作用域，私有路径
 * Path 路径， 为struct,function或module邓项命名的方式
+## Crate Root
+- 是源代码文件
+- Rust编译器从这里开始，组成你的Crate的根Module
+## 一个Package
+- 包含1个 Cargo.toml
+- 0-1个 library crate
+- 0-N 个 binary crate
+- 但必须至少包含一个 crate
