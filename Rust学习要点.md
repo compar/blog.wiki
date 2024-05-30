@@ -53,6 +53,7 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 - 可嵌套
 - 可包含其他项 （struct, enum,常量， trait ，function) 的定义
 ## Path
-- 绝对路径： 从crate root开始，  crate 或 字面量
+- 绝对路径： 从crate root开始，  crate 或 字面值
 - 相对路径： 从当前模块开始,  self, super ，模块标示符
--  
+## use
+- pub use  , 可以引入项，并使得项可以被外部引入
