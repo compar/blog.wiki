@@ -39,10 +39,16 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 * Module 模块，use , 控制代码组织，作用域，私有路径
 * Path 路径， 为struct,function或module邓项命名的方式
 ## Crate Root
-- 是源代码文件
+- 是源代码文件 ,  src/main.rs, src/lib.rs  , /bin/*.rs都是binray crate
 - Rust编译器从这里开始，组成你的Crate的根Module
 ## 一个Package
 - 包含1个 Cargo.toml
 - 0-1个 library crate
 - 0-N 个 binary crate
 - 但必须至少包含一个 crate
+## Module
+- 在crate中，将代码进行分组
+- 增加可读性，易于复用
+- 控制项（item）的私有性。 public,private
+- 可嵌套
+- 可包含其他项 （struct, enum,常量， trait ，function) 的定义
