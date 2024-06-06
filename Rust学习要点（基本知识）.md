@@ -74,3 +74,8 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 - assert_eq被比较的值必须实现了 PartialEq 和 Debug trait，才能被assert失败时候打印出来，通常可以直接在结构体或枚举上添加 #[derive(PartialEq, Debug)] 注解
 - 不能对这些使用 Result<T, E> 的测试使用 #[should_panic] 注解
 - 不要使用对 Result<T, E> 值使用问号表达式（?）。而是使用 assert!(value.is_err())
+- #[ignore] 可以忽略掉耗时的测试，除非指定名字运行它
+## 测试的组织
+-  #[cfg(test)]  标注单元测试，不会被编译进结果。
+- 集成测试是建立在外部的 tests目录
+- 二进制crate无法集成测试， 所以一般项目main.rs只是一个简单调用，主要功能放在crate中
