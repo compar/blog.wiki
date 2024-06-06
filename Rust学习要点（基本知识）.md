@@ -68,3 +68,7 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 - 静态生命周期
 - -'static，其生命周期能够存活于整个程序期间
 - - 所有的字符串字面值都是 'static 的
+
+# 测试
+- assert_eq断言两个值相等的函数的参数被称为 expected 和 actual，而且指定参数的顺序非常重要。然而在 Rust 中，它们则叫做 left 和 right，同时指定期望的值和被测试代码产生的值的顺序并不重要
+- 被比较的值必须实现了 PartialEq 和 Debug trait，才能被assert失败时候打印出来，通常可以直接在结构体或枚举上添加 #[derive(PartialEq, Debug)] 注解
