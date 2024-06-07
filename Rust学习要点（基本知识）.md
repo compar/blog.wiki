@@ -88,3 +88,7 @@ Rust 有四种基本的标量类型：整型、浮点型、布尔类型和字符
 - iter 方法生成一个不可变引用的迭代器
 - into_iter 返回拥有所有权的迭代器
 - iter_mut 可变引用迭代器
+### 消费适配器（consuming adaptors）
+sum(), 调用 sum 时它会获取迭代器的所有权。
+### 迭代器适配器（iterator adaptors）
+iter.map(闭包） 这里产生了一个新迭代器， 需要消费迭代器调用它,如： iter.map(闭包).collect();
