@@ -1,4 +1,4 @@
-#rust圣经
+# rust圣经
 https://course.rs/
 ## From
 `fn from(value: T) -> Self; `
