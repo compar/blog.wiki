@@ -10,6 +10,3 @@
 ## Default
 `fn default() -> Self;`
 - 设置默认值
-
-## std:error:Error
-可以通过 ? 运算符转换

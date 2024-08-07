@@ -35,3 +35,23 @@ L+     /tmp/.X11-unix -    -    -    -   /mnt/wslg/.X11-unix
 ```
 
   [原文](https://github.com/microsoft/wslg/issues/43#issuecomment-826039096)
+
+
+#  WSL2安装docker
+## 宿主机无法访问docker运行的服务，例如nginx
+原因： wsl2开启了网络镜像  .wslconfig
+```ini
+[experimental]
+networkingMode=mirrored
+dnsTunneling=true
+firewall=true
+autoProxy=true
+```
+而 docker内部使用iptables转发端口， 禁用就好
+/etc/docker/daemon.json
+```json
+{
+    "iptables": false
+}
+```
+最后，重启一下docker ,重新创建容器（不知道要不要）
